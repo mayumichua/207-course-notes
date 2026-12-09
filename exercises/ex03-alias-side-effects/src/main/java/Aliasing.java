@@ -17,41 +17,46 @@ import java.util.Arrays;
  */
 public class Aliasing {
 
-    public static void main(String[] args) {
-        int[] data = {1, 2, 3};
-        addInPlace(data, 10);
-        // addInPlace modifies the SAME array, so `data` should now be {11, 12, 13}:
-        System.out.println("data after addInPlace: " + Arrays.toString(data));
+  public static void main(String[] args) {
+    int[] data = {1, 2, 3};
+    addInPlace(data, 10);
+    // addInPlace modifies the SAME array, so `data` should now be {11, 12, 13}:
+    System.out.println("data after addInPlace: " + Arrays.toString(data));
 
-        int[] original = {1, 2, 3};
-        int[] copy = addCopy(original, 10);
-        // addCopy must leave `original` as {1, 2, 3} and return a NEW {11, 12, 13}:
-        System.out.println("original stays:        " + Arrays.toString(original));
-        System.out.println("copy (new array):      " + Arrays.toString(copy));
-    }
+    int[] original = {1, 2, 3};
+    int[] copy = addCopy(original, 10);
+    // addCopy must leave `original` as {1, 2, 3} and return a NEW {11, 12, 13}:
+    System.out.println("original stays:        " + Arrays.toString(original));
+    System.out.println("copy (new array):      " + Arrays.toString(copy));
+  }
 
-    /**
-     * Adds {@code amount} to every element of {@code arr}, modifying {@code arr}
-     * in place. Returns nothing: because {@code arr} is a reference, the caller
-     * sees the change through its own variable.
-     *
-     * @param arr    the array to modify
-     * @param amount the value to add to each element
-     */
-    public static void addInPlace(int[] arr, int amount) {
-        // TODO: complete
+  /**
+   * Adds {@code amount} to every element of {@code arr}, modifying {@code arr}
+   * in place. Returns nothing: because {@code arr} is a reference, the caller
+   * sees the change through its own variable.
+   *
+   * @param arr    the array to modify
+   * @param amount the value to add to each element
+   */
+  public static void addInPlace(int[] arr, int amount) {
+    for (int i = 0; i < arr.length; i++) {
+      arr[i] = arr[i] + amount;
     }
+  }
 
-    /**
-     * Returns a NEW array whose elements are those of {@code arr}, each
-     * increased by {@code amount}. Must NOT modify {@code arr}.
-     *
-     * @param arr    the source array (left unchanged)
-     * @param amount the value to add to each element
-     * @return a new array of the same length, each element increased by amount
-     */
-    public static int[] addCopy(int[] arr, int amount) {
-        // TODO: complete
-        return new int[1];
+  /**
+   * Returns a NEW array whose elements are those of {@code arr}, each
+   * increased by {@code amount}. Must NOT modify {@code arr}.
+   *
+   * @param arr    the source array (left unchanged)
+   * @param amount the value to add to each element
+   * @return a new array of the same length, each element increased by amount
+   */
+  public static int[] addCopy(int[] arr, int amount) {
+    int[] result = new int[arr.length];
+    for (int i = 0; i < arr.length; i++) {
+      result[i] = arr[i] + amount;
     }
+    return result;
+  }
 }
